@@ -1,0 +1,284 @@
+:root {
+  /* アプリ全体で使う色と影の定義 */
+  color-scheme: dark;
+  --bg-start: #0c1220;
+  --bg-end: #070b13;
+  --card: rgba(18, 24, 38, 0.86);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --panel: rgba(255, 255, 255, 0.06);
+  --panel-strong: rgba(22, 31, 51, 0.9);
+  --text: #f5f7fb;
+  --muted: #9ca6bb;
+  --blue-start: #5f98ff;
+  --blue-end: #3a6fe3;
+  --green-start: #2fd6bb;
+  --green-end: #16b89d;
+  --red-start: #ff5a83;
+  --red-end: #ef3d68;
+  --shadow: 0 28px 60px rgba(0, 0, 0, 0.38);
+}
+
+* {
+  /* 余白計算を分かりやすくする共通設定 */
+  box-sizing: border-box;
+}
+
+body {
+  /* 画面全体の背景と基本文字設定 */
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Noto Sans JP", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top center, rgba(55, 84, 170, 0.25), transparent 28%),
+    linear-gradient(180deg, var(--bg-start), var(--bg-end));
+}
+
+.app {
+  /* カードを画面中央に配置 */
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.timer-card {
+  /* タイマー本体のカードデザイン */
+  width: min(100%, 640px);
+  padding: 22px 22px 18px;
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 22%),
+    var(--card);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.tabs {
+  /* 上部のタブ切り替えエリア */
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding: 8px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-button {
+  /* モード切り替えボタン */
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.tab-button.active {
+  color: var(--text);
+  background: linear-gradient(180deg, rgba(21, 31, 52, 0.95), rgba(16, 24, 43, 0.95));
+  border-color: rgba(133, 160, 232, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.mode-label {
+  /* 現在モードの名前 */
+  margin: 26px 0 8px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.display {
+  /* メインの時間表示 */
+  margin: 0;
+  text-align: center;
+  font-size: clamp(3.2rem, 12vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.28);
+}
+
+.status {
+  /* 状態メッセージの表示欄 */
+  min-height: 1.5em;
+  margin: 10px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.time-form {
+  /* カウントダウン入力欄 */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 132px));
+  justify-content: center;
+  gap: 12px;
+  margin: 24px 0 0;
+}
+
+.time-form label {
+  /* ラベルと入力欄を縦に並べる */
+  display: grid;
+  gap: 8px;
+}
+
+.time-form span {
+  /* 入力欄の項目名 */
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.time-form input {
+  /* 数値入力欄の見た目 */
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--panel-strong);
+}
+
+.controls {
+  /* 操作ボタンを横並びにする */
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.button {
+  /* 共通ボタンスタイル */
+  min-width: 112px;
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font: inherit;
+  font-weight: 800;
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: transform 0.16s ease, opacity 0.16s ease, filter 0.16s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+
+.button.start {
+  /* 開始ボタンの色 */
+  background: linear-gradient(135deg, var(--blue-start), var(--blue-end));
+}
+
+.button.lap {
+  /* ラップボタンの色 */
+  background: linear-gradient(135deg, var(--green-start), var(--green-end));
+}
+
+.button.reset {
+  /* リセットボタンの色 */
+  background: linear-gradient(135deg, var(--red-start), var(--red-end));
+}
+
+.hint {
+  /* 操作方法の説明 */
+  margin: 16px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.laps {
+  /* ラップ記録一覧 */
+  max-height: 180px;
+  margin: 18px auto 0;
+  padding: 0;
+  width: min(100%, 420px);
+  list-style: none;
+  overflow: auto;
+}
+
+.laps li {
+  /* ラップ1件分の見た目 */
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.laps li + li {
+  margin-top: 10px;
+}
+
+.display.done {
+  /* カウントダウン終了時の強調表示 */
+  color: #ff7a98;
+  animation: pulse 0.7s ease 3;
+}
+
+.is-hidden {
+  /* 必要ない要素を非表示にする */
+  display: none;
+}
+
+@keyframes pulse {
+  /* 終了時に少し拡大して目立たせる */
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@media (max-width: 640px) {
+  /* 小さい画面では余白と表示サイズを調整 */
+  .timer-card {
+    padding: 18px 16px 16px;
+  }
+
+  .tabs {
+    gap: 8px;
+    padding: 6px;
+  }
+
+  .tab-button {
+    padding: 11px 10px;
+    font-size: 0.92rem;
+  }
+
+  .button {
+    min-width: calc(50% - 12px);
+  }
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timer App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <!-- タイマー全体をまとめるカード -->
+      <section class="timer-card">
+        <!-- ストップウォッチとカウントダウンを切り替えるタブ -->
+        <div class="tabs" role="tablist" aria-label="タイマーモード切り替え">
+          <button
+            id="stopwatch-tab"
+            class="tab-button active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-mode="stopwatch"
+          >
+            ストップウォッチ
+          </button>
+          <button
+            id="countdown-tab"
+            class="tab-button"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-mode="countdown"
+          >
+            カウントダウン
+          </button>
+        </div>
+
+        <!-- モード名を表示する見出し -->
+        <p class="mode-label" id="mode-label">ストップウォッチ</p>
+
+        <!-- 時間表示のメインエリア -->
+        <div class="display" id="display" aria-live="polite">00:00.00</div>
+        <!-- 現在の状態を伝えるメッセージ -->
+        <p class="status" id="status">経過時間</p>
+
+        <!-- カウントダウン時だけ表示する入力欄 -->
+        <form class="time-form is-hidden" id="time-form">
+          <label>
+            <span>分</span>
+            <input id="minutes" type="number" min="0" max="999" value="5" />
+          </label>
+          <label>
+            <span>秒</span>
+            <input id="seconds" type="number" min="0" max="59" value="0" />
+          </label>
+        </form>
+
+        <!-- 操作ボタン -->
+        <div class="controls">
+          <button id="start-button" class="button start" type="button">スタート</button>
+          <button id="pause-button" class="button pause" type="button">一時停止</button>
+          <button id="lap-button" class="button lap" type="button">ラップ</button>
+          <button id="reset-button" class="button reset" type="button">リセット</button>
+        </div>
+
+        <!-- 操作方法の補足 -->
+        <p class="hint" id="hint">スペースキー: スタート/一時停止、R: リセット、L: ラップ</p>
+
+        <!-- ラップ記録の一覧 -->
+        <ol class="laps is-hidden" id="laps" aria-label="ラップ一覧"></ol>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
